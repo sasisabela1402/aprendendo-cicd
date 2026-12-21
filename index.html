@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora</title>
+</head>
+<body>
+  <h1>Calculadora</h1>
+  <input id="a" type="number" value="2">
+  <input id="b" type="number" value="3">
+  <button id="btn-somar">Somar</button>
+  <button id="btn-subtrair">Subtrair</button>
+  <p>Resultado: <strong id="resultado">-</strong></p>
+
+  <script type="module">
+    import { somar, subtrair } from './calc.js';
+    const a = () => Number(document.getElementById('a').value);
+    const b = () => Number(document.getElementById('b').value);
+    const mostrar = (v) => document.getElementById('resultado').textContent = v;
+    document.getElementById('btn-somar').onclick = () => mostrar(somar(a(), b()));
+    document.getElementById('btn-subtrair').onclick = () => mostrar(subtrair(a(), b()));
+  </script>
+</body>
+</html>
